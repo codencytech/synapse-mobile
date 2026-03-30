@@ -1,20 +1,45 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+// Screens (we'll create these next)
+import HomeScreen from './src/screens/HomeScreen';
+import ChatScreen from './src/screens/ChatScreen';
+import EmergencyScreen from './src/screens/EmergencyScreen';
+import MeshNetworkScreen from './src/screens/MeshNetworkScreen';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+    <SafeAreaProvider>
       <StatusBar style="auto" />
-    </View>
+      <NavigationContainer>
+        <Stack.Navigator initialRouteName="Home">
+          <Stack.Screen 
+            name="Home" 
+            component={HomeScreen} 
+            options={{ title: 'SYNAPSE Mesh Network' }}
+          />
+          <Stack.Screen 
+            name="Chat" 
+            component={ChatScreen} 
+            options={{ title: 'Messages' }}
+          />
+          <Stack.Screen 
+            name="Emergency" 
+            component={EmergencyScreen} 
+            options={{ title: 'Emergency Alert', headerStyle: { backgroundColor: '#FF3B30' }, headerTintColor: '#fff' }}
+          />
+          <Stack.Screen 
+            name="MeshNetwork" 
+            component={MeshNetworkScreen} 
+            options={{ title: 'Nearby Devices' }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
